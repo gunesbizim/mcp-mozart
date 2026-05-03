@@ -1,0 +1,13 @@
+{
+  "name": "mozart",
+  "description": "Recommender MCP server. Auto-discovers other MCPs registered in Claude Code and recommends which tool to consult per query, using local embeddings.",
+  "version": "0.0.1",
+  "author": {
+    "name": "Gunes Bizim",
+    "email": "gnsbzm@gmail.com"
+  },
+  "homepage": "https://github.com/gunesbizim/mcp-mozart",
+  "repository": "https://github.com/gunesbizim/mcp-mozart",
+  "license": "MIT",
+  "keywords": ["mcp", "router", "recommender", "embeddings"]
+}

@@ -15,9 +15,9 @@ coverage/
 .env
 .env.local
 
-# MCP project config (often contains user-specific paths)
-.mcp.json
-!.mcp.json.example
+# Note: .mcp.json IS committed at the repo root because this repo is also a
+# Claude Code plugin — the root .mcp.json is the plugin's MCP server registration.
+# Developers who want a local override should set MOZART_MCP_CONFIG instead.
 
 # memory palace state per dev
 .mempalace/

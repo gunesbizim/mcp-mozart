@@ -15,21 +15,50 @@ MCP tools have typed parameters (`bug_fix_history(component, include_security)`,
 - Cost stays at $0/query after setup
 - Matches how routing tables in `CLAUDE.md` files are already written: "use this tool for that question"
 
-## Install (development)
+## Install
+
+### As a Claude Code plugin (recommended)
+
+```bash
+claude plugin add gunesbizim/mcp-mozart
+```
+
+This clones the repo into `~/.claude/plugins/cache/`, runs `npm install` (which builds `dist/` via the `prepare` script), registers the `mozart` MCP server, and exposes the `/mozart-init`, `/mozart-status`, and `/mozart-recommend` slash commands. Update later with `/plugin update mozart`.
+
+After install, run once to build the capability index:
+
+```
+/mozart-init
+```
+
+### As a standalone npm package
+
+```bash
+npm install -g mcp-mozart
+mozart init
+```
+
+Then register it manually in any project's `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "mozart": {
+      "command": "mozart",
+      "args": ["serve"],
+      "env": { "MOZART_SELF": "1" }
+    }
+  }
+}
+```
+
+### From source (development)
 
 ```bash
 git clone https://github.com/gunesbizim/mcp-mozart.git
 cd mcp-mozart
-npm install
-npm run build
-```
-
-Then either link locally or run via node:
-
-```bash
-npm link                      # exposes `mozart` on PATH
-# or
-node dist/cli/index.js init   # one-off
+npm install     # runs `prepare` → builds dist/
+node dist/cli/index.js init
 ```
 
 ## CLI
@@ -50,25 +79,9 @@ mozart serve                      # start the MCP server over stdio
 - `--verbose` — debug-level logging.
 - `--augment` — call Claude (requires `ANTHROPIC_API_KEY`) to expand thin tool descriptions and parse CLAUDE.md routing hints. Improves recommendation quality but costs API credits.
 
-## Register with Claude Code
+## Tool surface
 
-After `npm run build`, add this to your project's `.mcp.json`:
-
-```json
-{
-  "mcpServers": {
-    "mozart": {
-      "command": "node",
-      "args": ["/absolute/path/to/mcp-mozart/dist/cli/index.js", "serve"],
-      "env": { "MOZART_SELF": "1" }
-    }
-  }
-}
-```
-
-The `MOZART_SELF=1` env tells mozart's discovery to skip its own server entry.
-
-Then call `mozart_recommend` from any MCP client:
+Once mozart is installed and `mozart init` has been run, any MCP client can call:
 
 ```jsonc
 // tools/call mozart_recommend

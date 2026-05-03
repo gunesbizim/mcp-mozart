@@ -1,8 +1,0 @@
-{
-  "name": "mcp-mozart",
-  "version": "0.0.1",
-  "description": "Recommender MCP server. Auto-discovers MCPs and recommends which tool to call per query.",
-  "author": "Gunes Bizim",
-  "homepage": "https://github.com/gunesbizim/mcp-mozart",
-  "license": "MIT"
-}
