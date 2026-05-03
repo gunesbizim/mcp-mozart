@@ -1,0 +1,15 @@
+{
+  "name": "mcp-mozart",
+  "owner": {
+    "name": "Gunes Bizim",
+    "email": "gnsbzm@gmail.com"
+  },
+  "description": "Recommender MCP server. Auto-discovers other MCPs and recommends which tool to call per query, using local embeddings.",
+  "plugins": [
+    {
+      "name": "mozart",
+      "source": "./",
+      "description": "Recommender MCP server. Auto-discovers other MCPs registered in Claude Code and recommends which tool to consult per query, using local embeddings — no per-query LLM call."
+    }
+  ]
+}
