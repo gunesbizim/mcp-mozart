@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "mozart": {
-      "command": "node",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/dist/cli/index.js", "serve"],
+      "command": "npx",
+      "args": ["-y", "mcp-mozart@latest", "serve"],
       "env": {
         "MOZART_SELF": "1"
       }
