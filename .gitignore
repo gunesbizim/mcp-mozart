@@ -1,0 +1,27 @@
+node_modules/
+dist/
+coverage/
+*.log
+
+# mozart state (per-project + user-global both gitignored)
+.mozart/
+
+# editor / OS
+.DS_Store
+.vscode/
+.idea/
+
+# env
+.env
+.env.local
+
+# MCP project config (often contains user-specific paths)
+.mcp.json
+!.mcp.json.example
+
+# memory palace state per dev
+.mempalace/
+mempalace.yaml
+
+# serena state
+.serena/

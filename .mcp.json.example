@@ -1,0 +1,12 @@
+{
+  "_comment": "Copy to .mcp.json and customize. Empty until Phase 4, then mozart self-registers below.",
+  "mcpServers": {
+    "_mozart_self_after_phase_4": {
+      "command": "node",
+      "args": ["./dist/server/stdio.js"],
+      "env": {
+        "MOZART_SELF": "1"
+      }
+    }
+  }
+}
