@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "alpha": {
+      "command": "node",
+      "args": ["alpha.js"]
+    },
+    "beta": {
+      "command": "node",
+      "args": ["beta.js"],
+      "env": {
+        "BETA_KEY": "value"
+      }
+    },
+    "gamma": {
+      "command": "python",
+      "args": ["-m", "gamma"]
+    }
+  }
+}

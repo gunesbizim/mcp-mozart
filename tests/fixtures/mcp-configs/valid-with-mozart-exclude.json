@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "skip-me": {
+      "command": "node",
+      "args": ["whatever.js"],
+      "mozartExclude": true
+    },
+    "include-me": {
+      "command": "node",
+      "args": ["other.js"]
+    }
+  }
+}

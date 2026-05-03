@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "mozart": {
+      "command": "node",
+      "args": ["dist/server/stdio.js"],
+      "env": {
+        "MOZART_SELF": "1"
+      }
+    }
+  }
+}
